@@ -32,7 +32,15 @@ const projects = [
   { name: "Next Big City", icon: Building, color: "var(--color-saffron)", desc: "Smart city infrastructure and planning." },
   { name: "Next Big Recycled City", icon: Recycle, color: "var(--color-sky)", desc: "Circular economy urban living." },
   { name: "Next Big Tech", icon: Monitor, color: "var(--color-mint)", desc: "Frontier technology and hardware." },
-  { name: "Next Big Energy", icon: Zap, color: "var(--color-indigo)", desc: "Renewable energy grids and storage." }
+  { name: "Next Big Energy", icon: Zap, color: "var(--color-indigo)", desc: "Renewable energy grids and storage." },
+  { name: "Next Big Thing -Gauntlet Game", icon: Monitor, color: "var(--color-saffron)", desc: "Immersive gaming and challenge platform." },
+  { name: "Next Big Pod", icon: Users, color: "var(--color-sky)", desc: "Next generation podcast and audio experiences." },
+  { name: "Next Big Human-Civilisation", icon: Building, color: "var(--color-mint)", desc: "Building the communities of tomorrow." },
+  { name: "Next Big App", icon: Monitor, color: "var(--color-indigo)", desc: "Revolutionary mobile and web applications." },
+  { name: "Next big FinTech", icon: Briefcase, color: "var(--color-saffron)", desc: "Advanced financial technology and services." },
+  { name: "Bharat Next Big Quantum opening", icon: Sparkles, color: "var(--color-sky)", desc: "Quantum computing and research." },
+  { name: "Next Big Comics", icon: BookOpen, color: "var(--color-mint)", desc: "Digital comics and interactive storytelling." },
+  { name: "Next Big algo", icon: Network, color: "var(--color-indigo)", desc: "Advanced algorithmic solutions." }
 ];
 
 export default function Dashboard() {

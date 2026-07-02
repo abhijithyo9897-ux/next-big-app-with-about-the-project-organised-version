@@ -1,6 +1,44 @@
 import React from 'react';
 import { useLocation, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import blogContents from '../data/blogContents.json';
+
+const projectToBlogKey = {
+  "Bharat Ayurveda (Next Big Elixir)": "bnb Elixir",
+  "Algo Sandbox Studio": "bnb algo",
+  "Next Big Cinema": "bnb cinema",
+  "Next Big Rail": "bnb Rail",
+  "Next Big EV": "bnb EV",
+  "Next Big Waste": "bnb Waste",
+  "Next Big Road-solar": "bnb Road-Solar",
+  "Next Big Water": "bnb Water",
+  "Next Big Decentralised System": "bnb decentralised system",
+  "Next Big Meets": "bnb meets",
+  "Next Big Exam": "bnb Exam",
+  "Next Big Lifestyle": "bnb Lifestyle",
+  "Next Big Schooling": "bnb schooling",
+  "Next Big IT Solutions": "bnb IT solution",
+  "Next Big Employment": "bnb employment",
+  "Next Big SOP Systems": "bnb Standard operating system",
+  "Next Big Event": "bnb events",
+  "Next Big Club House": "bnb clubhouse",
+  "Next Big MySpace Dairy-workspace": "bnb workspace",
+  "Next Big IP (Law, Police, Housing)": "bnbip law-h",
+  "Next Big Aeropolis": "bnberopolis city",
+  "Next Big Car": "bnbcar",
+  "Next Big City": "bnbcity",
+  "Next Big Recycled City": "bnbrecycled city",
+  "Next Big Tech": "bnbtech",
+  "Next Big Energy": "bnbenergy",
+  "Next Big Thing -Gauntlet Game": "bnb thing-gauntlet game",
+  "Next Big Pod": "Next Big Pod",
+  "Next Big Human-Civilisation": "bnb Human-Civilisation",
+  "Next Big App": "bnb App",
+  "Next big FinTech": "bnb Fintech",
+  "Bharat Next Big Quantum opening": "bnb Quantum Opening",
+  "Next Big Comics": "bnb comics",
+  "Next Big algo": "bnb algo"
+};
 
 export default function ProjectBlog() {
   const location = useLocation();
@@ -11,6 +49,9 @@ export default function ProjectBlog() {
   if (!project) {
     return <Navigate to="/" replace />;
   }
+
+  const blogKey = projectToBlogKey[project.name];
+  const customBlogContent = blogKey ? blogContents[blogKey] : null;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem', paddingBottom: '4rem' }}>
@@ -48,15 +89,23 @@ export default function ProjectBlog() {
 
           <div style={{ textAlign: 'left', marginTop: '3rem', borderTop: '1px solid rgba(0,0,0,0.1)', paddingTop: '3rem' }}>
             <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem', fontWeight: 700 }}>About the Project</h2>
-            <p style={{ fontSize: '1.1rem', color: 'var(--color-text-muted)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-              Welcome to the official blog and overview page for <strong>{project.name}</strong>. 
-              This initiative is designed to push the boundaries of innovation in its respective domain. 
-              By integrating advanced technology with strategic implementation, we aim to build robust, scalable solutions for the future.
-            </p>
-            <p style={{ fontSize: '1.1rem', color: 'var(--color-text-muted)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-              Our platform offers comprehensive features tailored to the specific needs of this ecosystem. 
-              Stay tuned for more updates and deep dives into the technical architecture, operational guidelines, and real-world impacts of this project.
-            </p>
+            {customBlogContent ? (
+              <div style={{ fontSize: '1.1rem', color: 'var(--color-text-muted)', lineHeight: '1.8', marginBottom: '1.5rem', whiteSpace: 'pre-wrap' }}>
+                {customBlogContent}
+              </div>
+            ) : (
+              <>
+                <p style={{ fontSize: '1.1rem', color: 'var(--color-text-muted)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+                  Welcome to the official blog and overview page for <strong>{project.name}</strong>. 
+                  This initiative is designed to push the boundaries of innovation in its respective domain. 
+                  By integrating advanced technology with strategic implementation, we aim to build robust, scalable solutions for the future.
+                </p>
+                <p style={{ fontSize: '1.1rem', color: 'var(--color-text-muted)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+                  Our platform offers comprehensive features tailored to the specific needs of this ecosystem. 
+                  Stay tuned for more updates and deep dives into the technical architecture, operational guidelines, and real-world impacts of this project.
+                </p>
+              </>
+            )}
           </div>
 
           <div style={{ marginTop: '4rem', padding: '2rem', background: 'rgba(255,255,255,0.3)', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.5)' }}>
